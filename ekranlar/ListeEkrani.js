@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -11,7 +12,7 @@ import {
 const API_URL =
   'https://openlibrary.org/subjects/science_fiction.json?limit=30';
 
-export default function ListeEkrani() {
+export default function ListeEkrani({ navigation }) {
   const [kitaplar, setKitaplar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [arama, setArama] = useState('');
@@ -57,14 +58,17 @@ export default function ListeEkrani() {
         data={filtrelenmisKitaplar}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => (
-          <View style={styles.satir}>
+          <Pressable
+            style={styles.satir}
+            onPress={() => navigation.navigate('Detay', { kitap: item })}
+          >
             <Text style={styles.baslik}>{item.title}</Text>
             <Text style={styles.yazar}>
               {item.authors.length > 0
                 ? item.authors[0].name
                 : 'Bilinmeyen yazar'}
             </Text>
-          </View>
+          </Pressable>
         )}
       />
     </View>
