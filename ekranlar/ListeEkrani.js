@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -62,12 +63,30 @@ export default function ListeEkrani({ navigation }) {
             style={styles.satir}
             onPress={() => navigation.navigate('Detay', { kitap: item })}
           >
-            <Text style={styles.baslik}>{item.title}</Text>
-            <Text style={styles.yazar}>
-              {item.authors.length > 0
-                ? item.authors[0].name
-                : 'Bilinmeyen yazar'}
-            </Text>
+            {item.cover_id ? (
+              <Image
+                source={{
+                  uri: `https://covers.openlibrary.org/b/id/${item.cover_id}-M.jpg`,
+                }}
+                style={styles.kapak}
+              />
+            ) : (
+              <View style={[styles.kapak, styles.kapakYok]}>
+                <Text style={styles.kapakYokYazi}>Kapak yok</Text>
+              </View>
+            )}
+
+            <View style={styles.yazilar}>
+              <Text style={styles.baslik}>{item.title}</Text>
+              <Text style={styles.yazar}>
+                {item.authors.length > 0
+                  ? item.authors[0].name
+                  : 'Bilinmeyen yazar'}
+              </Text>
+              {item.first_publish_year < 1950 && (
+                <Text style={styles.rozet}>Klasik</Text>
+              )}
+            </View>
           </Pressable>
         )}
       />
@@ -89,9 +108,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   satir: {
+    flexDirection: 'row',
     padding: 12,
     borderBottomWidth: 1,
     borderBottomColor: '#ddd',
+  },
+  kapak: {
+    width: 50,
+    height: 75,
+    marginRight: 12,
+  },
+  kapakYok: {
+    backgroundColor: '#ddd',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  kapakYokYazi: {
+    fontSize: 10,
+    color: 'gray',
+  },
+  yazilar: {
+    flex: 1,
   },
   baslik: {
     fontSize: 16,
@@ -100,5 +137,16 @@ const styles = StyleSheet.create({
   yazar: {
     fontSize: 14,
     color: 'gray',
+  },
+  rozet: {
+    alignSelf: 'flex-start',
+    marginTop: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    backgroundColor: 'goldenrod',
+    color: 'white',
+    fontSize: 12,
+    fontWeight: 'bold',
   },
 });
