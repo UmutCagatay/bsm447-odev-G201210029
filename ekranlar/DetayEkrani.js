@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, Share, StyleSheet, Text, View } from 'react-native';
 import { kayitlariGetir, kayitlariYaz } from '../depolama';
 
 export default function DetayEkrani({ route }) {
@@ -24,6 +24,12 @@ export default function DetayEkrani({ route }) {
     setKayitli(!kayitli);
   };
 
+  const paylas = () => {
+    Share.share({
+      message: `${kitap.title}\nhttps://openlibrary.org${kitap.key}`,
+    });
+  };
+
   return (
     <View style={styles.kapsayici}>
       <Text style={styles.baslik}>{kitap.title}</Text>
@@ -41,6 +47,8 @@ export default function DetayEkrani({ route }) {
         title={kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
         onPress={kaydetVeyaCikar}
       />
+      <View style={styles.bosluk} />
+      <Button title="Paylaş" onPress={paylas} />
     </View>
   );
 }
@@ -58,6 +66,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: 'gray',
     marginBottom: 16,
+  },
+  bosluk: {
+    height: 8,
   },
   bilgi: {
     fontSize: 15,
