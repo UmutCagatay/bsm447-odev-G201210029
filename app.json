@@ -13,13 +13,19 @@
       "adaptiveIcon": {
         "backgroundColor": "#FFF4E0",
         "foregroundImage": "./assets/android-icon-foreground.png"
-      }
+      },
+      "package": "com.umutcagatay.kitaprafi"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a2541a55-e738-4358-a8fc-6b06fe6a0a3f"
+      }
+    }
   }
 }
