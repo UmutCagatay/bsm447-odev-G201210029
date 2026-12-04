@@ -52,6 +52,7 @@ export default function ListeEkrani({ navigation }) {
       <TextInput
         style={styles.aramaKutusu}
         placeholder="Kitap ara..."
+        placeholderTextColor="gray"
         value={arama}
         onChangeText={setArama}
       />
@@ -101,6 +102,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 8,
+    backgroundColor: 'white',
+    color: 'black',
   },
   ortala: {
     flex: 1,
